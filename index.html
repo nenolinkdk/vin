@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="En samling gamle vinflasker gives væk til en café eller butik som dekoration.">
+<title>Gamle vinflasker søger nyt hjem</title>
+<style>
+:root{color-scheme:light;--ink:#28251f;--muted:#6d665c;--wine:#6a2734;--paper:#f7f4ed;--card:#fffdf9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:clamp(2rem,7vw,5.25rem) 1.25rem 2.25rem;text-align:center;background:linear-gradient(135deg,#eee4d7,#f8f5ef 66%)}
+.kicker{margin:0 0 .45rem;color:var(--wine);font-size:.77rem;font-weight:750;letter-spacing:.16em;text-transform:uppercase}h1{max-width:850px;margin:0 auto .8rem;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:500;line-height:1.08}header p:last-child{max-width:680px;margin:.75rem auto 0;color:var(--muted);font-size:1.07rem}
+main{max-width:1500px;margin:auto;padding:1.2rem clamp(.8rem,3vw,2rem) 3rem}.gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(.55rem,1.35vw,1.15rem)}
+figure{margin:0;background:var(--card);border:1px solid #e8e1d7;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px #2c21100c;transition:transform .18s ease,box-shadow .18s ease}figure:hover{transform:translateY(-3px);box-shadow:0 8px 22px #2c21101a}
+.photo{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#e8e1d7;cursor:zoom-in}figcaption{padding:.5rem .65rem;color:var(--muted);font-size:.76rem}
+.note{max-width:800px;margin:2.5rem auto 0;text-align:center;color:var(--muted)}
+#viewer{position:fixed;inset:0;z-index:5;display:none;align-items:center;justify-content:center;padding:3.5rem 4rem 2rem;background:#171410ed}#viewer.open{display:flex}#large{max-width:min(92vw,1300px);max-height:88vh;object-fit:contain;box-shadow:0 8px 48px #0008}#caption{position:absolute;bottom:.6rem;left:1rem;right:1rem;text-align:center;color:#fff;font-size:.85rem}
+.control{position:absolute;display:grid;place-items:center;width:2.8rem;height:2.8rem;border:1px solid #ffffff70;border-radius:50%;background:#ffffff18;color:white;font-size:1.55rem;cursor:pointer}.control:hover{background:#ffffff35}.close{top:1rem;right:1rem}.prev{left:1rem;top:50%;transform:translateY(-50%)}.next{right:1rem;top:50%;transform:translateY(-50%)}
+@media(max-width:950px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}#viewer{padding:3rem .6rem 2.5rem}.control{width:2.4rem;height:2.4rem}.prev{left:.4rem}.next{right:.4rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><p class="kicker">En lille samling med historie</p><h1>Gamle vinflasker søger nyt hjem</h1><p>Jeg giver en samling gamle vinflasker væk. Måske kan de få nyt liv som dekoration i en café eller butik. Se billederne her, og kontakt mig, hvis du er interesseret.</p></header>
+<main><section class="gallery" id="gallery" aria-label="Billeder af vinflaskerne"></section><p class="note">Klik på et billede for at se det større. Brug piletasterne til at bladre.</p></main>
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Stort billede" tabindex="-1"><button class="control close" aria-label="Luk">×</button><button class="control prev" aria-label="Forrige billede">‹</button><img id="large" alt=""><button class="control next" aria-label="Næste billede">›</button><div id="caption"></div></div>
+<script>
+const photos = [
+  'IMG20260802164808.webp',
+  'IMG20260802164818.webp',
+  'IMG20260802164828.webp',
+  'IMG20260802164838.webp',
+  'IMG20260802164846.webp',
+  'IMG20260802165019.webp',
+  'IMG20260802165033.webp',
+  'IMG20260802165219.webp',
+  'IMG20260802165227.webp',
+  'IMG20260802165236.webp',
+  'IMG20260802165245.webp',
+  'IMG20260802165256.webp',
+  'IMG20261024102802.webp',
+  'IMG20261024102815.webp',
+  'IMG20261024102829.webp',
+  'IMG20261024102840.webp',
+  'IMG20261024102850.webp',
+  'IMG20261024102851.webp',
+  'IMG20261024102907.webp',
+  'IMG20261024102916.webp',
+  'IMG20261024102917.webp',
+  'IMG20261024102919.webp',
+  'IMG20261024102929.webp',
+  'IMG20261024102930.webp',
+  'IMG20261024102943.webp',
+  'IMG20261024102944.webp',
+  'IMG20261024102953.webp',
+  'IMG20261024102954.webp',
+  'IMG20261024103004.webp',
+  'IMG20261024103015.webp',
+  'IMG20261024103015_01.webp',
+  'IMG20261024103027.webp',
+  'IMG20261024103038.webp',
+  'IMG20261024103049.webp',
+  'IMG20261024103105.webp',
+  'IMG20261024103123.webp',
+  'IMG20261024103139.webp',
+  'IMG20261024103140.webp',
+  'IMG20261024103152.webp',
+  'IMG20261024103154.webp',
+  'IMG20261024103204.webp'
+];
+const grid=document.querySelector('#gallery'),viewer=document.querySelector('#viewer'),large=document.querySelector('#large'),caption=document.querySelector('#caption');let current=0;
+photos.forEach((name,i)=>{const fig=document.createElement('figure'),img=document.createElement('img'),cap=document.createElement('figcaption');img.className='photo';img.loading='lazy';img.src='images/'+encodeURIComponent(name);img.alt=`Vinflaske ${i+1}`;img.addEventListener('click',()=>show(i));cap.textContent=`Flaske ${i+1}`;fig.append(img,cap);grid.append(fig)});
+function show(i){current=(i+photos.length)%photos.length;large.src='images/'+encodeURIComponent(photos[current]);large.alt=`Vinflaske ${current+1}`;caption.textContent=`Flaske ${current+1} af ${photos.length}`;viewer.classList.add('open');viewer.focus()}
+function close(){viewer.classList.remove('open');large.removeAttribute('src')}
+document.querySelector('.close').onclick=close;document.querySelector('.prev').onclick=()=>show(current-1);document.querySelector('.next').onclick=()=>show(current+1);viewer.addEventListener('click',e=>{if(e.target===viewer)close()});document.addEventListener('keydown',e=>{if(!viewer.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)});
+</script>
+</body>
+</html>
